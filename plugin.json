@@ -1,0 +1,24 @@
+{
+  "main": "index.html",
+  "preload": "public/preload/services.js",
+  "logo": "public/logo.png",
+  "development": {
+    "main": "http://127.0.0.1:5174/"
+  },
+  "features": [
+    {
+      "code": "npmx",
+      "explain": "检索 npm 包并打开 npmx 详情页",
+      "cmds": [
+        "npmx",
+        {
+          "type": "over",
+          "label": "npmx",
+          "exclude": "/\\n/",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      ]
+    }
+  ]
+}

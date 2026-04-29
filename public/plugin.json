@@ -1,0 +1,24 @@
+{
+  "main": "index.html",
+  "preload": "preload/services.js",
+  "logo": "logo.png",
+  "development": {
+    "main": "http://localhost:5174"
+  },
+  "features": [
+    {
+      "code": "npmx",
+      "explain": "npm 仓库的极速、现代搜索工具",
+      "cmds": [
+        "npmx",
+        {
+          "type": "over",
+          "label": "npmx",
+          "exclude": "/\\n/",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      ]
+    }
+  ]
+}
