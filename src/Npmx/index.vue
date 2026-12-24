@@ -42,7 +42,7 @@ const statusText = computed(() => {
 const messageText = computed(() => {
   if (isLoadingInitial.value) return `正在检索 ${query.value}`
   if (error.value && !hasResults.value) return error.value
-  if (!query.value) return '输入关键词后从 uTools 进入'
+  if (!query.value) return '输入 npm 包名检索'
   if (!hasResults.value) return '未找到相关包'
   return ''
 })
@@ -50,7 +50,9 @@ const messageText = computed(() => {
 const selectedPackage = computed(() => packages.value[selectedIndex.value])
 
 const extractQuery = (action: UToolsEnterAction) => {
-  if (typeof action.payload === 'string') return action.payload
+  if (typeof action.payload === 'string') {
+    return action.payload.trim().toLowerCase() === 'npmx' ? '' : action.payload
+  }
   if (typeof action.payload === 'number') return String(action.payload)
   return ''
 }
